@@ -1,31 +1,30 @@
 # Getting Started
 
-The part 'Getting Started' will tell you how to use the swgl.
+此部分教你如何使用 swgl。
 
-## Chapter 1: Hello Triangle
+## 第 1 章: Hello Triangle
 
 <details>
-<summary>Read this chapter</summary>
+<summary>阅读本章</summary>
 
-In this chapter, we will create a colorful triangle. We'll also rotate this triangle per frames.
+在本章，我们将创建一个随着时间旋转的鲜艳的三角形。
 
-If you done, you will see the following image:  
+以下是最终效果图:  
 ![hello-triangle-final](https://user-images.githubusercontent.com/60126026/153740732-905a08b7-8760-49d9-b828-645f2a88269b.png)
 
-### A Basic LWJGL Application
+### 一个基本的 LWJGL 应用
 
-Before creating the triangle, we need to create a basic LWJGL application to check if your computer can run OpenGL apps.
+在创建三角形之前，我们需要测试一下电脑是否能够运行 OpenGL。不要略过此部分。
 
-First, we create a Gradle Project. Just by your IDE.  
-Next, add the dependency to the Gradle Build Script `build.gradle`:
+首先，我们将在 IDE 中创建一个 Gradle 项目，然后在`build.gradle`中添加依赖:
 ```groovy
 dependencies {
     implementation "io.github.over-run:swgl-core:${current_version}"
 }
 ```
-You should replace the `${current_version}` part with the swgl's current version.
+将`${current_version}`改为 swgl-core 的当前版本。然后刷新项目。
 
-After you see `BUILD SUCCESSFUL`, you can copy down this code:
+在你看到`BUILD SUCCESSFUL`后，复制以下代码。
 ```java
 package org.overrun.swgl.test;
 
@@ -39,16 +38,16 @@ import java.util.Objects;
 import static org.overrun.swgl.core.gl.GLClear.*;
 
 /**
- * This is our application.<br>
- * It contains a window cleared by red screen.
+ * 这是我们首个应用程序。<br>
+ * 它包含一个红色的窗口。
  *
- * @author You name
+ * @author 改成你的名字，记录下我们的成就！
  */
 public class HelloTriangleApp extends GlfwApplication {
     public static void main(String[] args) {
-        // Construct and boot our application.
+        // 构造方法
         var app = new HelloTriangleApp();
-        // All applications must invoke the method `boot` to start.
+        // 所有应用程序都必须调用方法`boot`以启动。
         app.boot();
     }
 
@@ -57,13 +56,15 @@ public class HelloTriangleApp extends GlfwApplication {
      */
     @Override
     public void preStart() {
-        // Setup an error callback. The default implementation
-        // will print the error message in System.err.
+        // 设置一个错误回答。默认实现将错误信息输出到 System.err。
         GLFWErrorCallback.createPrint(System.err).set();
-        // Set the title. You can modify it.
+        // 试着修改标题！
         GlobalConfig.initialTitle = "Hello Triangle Application";
-        // Set the swap interval. Try to change it to 1 to enable the v-sync.
-        // The final swap interval is: flushFrequecy * initialSwapInterval
+        // 设置交换间隔。
+        // GLFW 使用了双缓冲技术，其中一个缓冲是我们的“画布”，另一个就是用户看到的内容。
+        // 将“画布”上的“画”贴给用户看，这就是“交换”。
+        // 交换间隔指示 GLFW 应隔多久交换一次缓冲区。计算方法就是交换间隔乘显示器刷新频率。
+        // 设置到 1 以启动垂直同步。
         GlobalConfig.initialSwapInterval = 0;
     }
 
@@ -72,12 +73,12 @@ public class HelloTriangleApp extends GlfwApplication {
      */
     @Override
     public void start() {
-        // Set the clear to red
+        // 设为红色
         clearColor(1.0f, 0.0f, 0.0f, 1.0f);
     }
 
     /**
-     * This method will be called per frame.
+     * 每帧调用。
      */
     @Override
     public void run() {
@@ -90,16 +91,16 @@ public class HelloTriangleApp extends GlfwApplication {
      */
     @Override
     public void postClose() {
-        // Free the error callback
+        // 释放错误回调
         Objects.requireNonNull(GLFW.glfwSetErrorCallback(null)).free();
     }
 }
 ```
-And then run this code. You should see a window cleared by red color.
+运行此代码。你应该得到一个红色的窗口。
 
-You just need to read the comment in the code and understand.
+### 创建一个鲜艳的三角形
 
-### Create a colorful triangle
+**以下内容尚未重写**
 
 First, we list a creation order.
 

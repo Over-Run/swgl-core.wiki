@@ -25,7 +25,6 @@ When it done, copy the code and replace something.
 package org.overrun.swgl.test;
 
 import org.lwjgl.glfw.GLFW;
-import org.lwjgl.glfw.GLFWErrorCallback;
 import org.overrun.swgl.core.GlfwApplication;
 import org.overrun.swgl.core.cfg.GlobalConfig;
 import org.overrun.swgl.core.cfg.WindowConfig;
@@ -78,6 +77,63 @@ Run. You'll get a red window. If you got an error, check if there's any problem 
 
 ## Create a Colorful Triangle
 
-For the example code, you can read [HelloTriangleApp.java](https://github.com/Over-Run/swgl-core/blob/0.x/src/test/java/org/overrun/swgl/test/HelloTriangleApp.java).
+To create a triangle, we need a program, a vao and a vbo.
 
-</details>
+First, we define a class member:
+
+```java
+import org.overrun.swgl.core.gl.GLProgram;
+
+private GLProgram program;
+```
+
+And then we create a `ResManager`. A resource manager can auto-cleanup the resource.
+
+Create the program with `resManager` in `start()`:
+
+```java
+// Create a resource manager
+resManager = new ResManager();
+// Create a program. It will be auto-deleted.
+program = resManager.addResource(new GLProgram());
+```
+
+Now we can create shaders and link the program:
+```java
+// Create shaders and link the program
+GLShaders.linkSimple(program,
+    """
+        #version 330 core
+        layout (location = 0) in vec2 Position;
+        void main() {
+            gl_Position = vec4(Position, 0.0, 1.0);
+        }""",
+    """
+        #version 330 core
+        out vec4 FragColor;
+        void main() {
+            FragColor = vec4(1.0);
+        }""");
+```
+
+---
+
+Next we create vao and vbo.
+
+Define class member:
+
+```java
+private GLVao vao;
+private IGLBuffer.Single vbo;
+```
+
+Note that there are 2 implementations of `IGLBuffer` and we use `Single`. `Array` contains `Single`s.
+
+Now create them. This is easy:
+
+```java
+```
+
+---
+
+For the example code, you can read [HelloTriangleApp.java](https://github.com/Over-Run/swgl-core/blob/0.x/src/test/java/org/overrun/swgl/test/HelloTriangleApp.java).
